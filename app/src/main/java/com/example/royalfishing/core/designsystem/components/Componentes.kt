@@ -41,6 +41,7 @@ import cl.royalfishing.core.designsystem.RfCream
 import cl.royalfishing.core.designsystem.RfSale
 import cl.royalfishing.core.designsystem.RfWhite
 import java.util.Locale
+import androidx.compose.ui.draw.alpha
 
 fun formatClp(amount: Int): String = "$" + String.format(Locale("es", "CL"), "%,d", amount)
 
@@ -155,10 +156,11 @@ fun RfProductCard(
     lowStock: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    soldOut: Boolean = false,
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.width(176.dp),
+        modifier = modifier,
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = RfWhite),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
@@ -172,8 +174,13 @@ fun RfProductCard(
                     .background(RfCream),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(emoji, style = MaterialTheme.typography.headlineMedium)
-                if (oldPrice != null) {
+                // TODO: reemplazar por AsyncImage (Coil) cuando lleguen las fotos reales.
+                Text(
+                    emoji,
+                    style = MaterialTheme.typography.headlineMedium,
+                    modifier = Modifier.alpha(if (soldOut) 0.4f else 1f),
+                )
+                if (oldPrice != null && !soldOut) {
                     val percent = ((oldPrice - price) * 100) / oldPrice
                     RfDiscountBadge(percent, Modifier.align(Alignment.TopStart).padding(8.dp))
                 }
@@ -190,7 +197,10 @@ fun RfProductCard(
                     textDecoration = TextDecoration.LineThrough,
                 )
             }
-            if (lowStock) {
+            if (soldOut) {
+                Spacer(Modifier.height(4.dp))
+                Text("Agotado", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else if (lowStock) {
                 Spacer(Modifier.height(4.dp))
                 Text("Últimas unidades", style = MaterialTheme.typography.labelMedium, color = RfSale)
             }
