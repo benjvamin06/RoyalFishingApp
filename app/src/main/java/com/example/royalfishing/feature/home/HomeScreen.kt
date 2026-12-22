@@ -118,6 +118,7 @@ fun HomeScreen(
     onSearchClick: () -> Unit = {},
     onCategoryClick: (String) -> Unit = {},
     onProductClick: (String) -> Unit = {},
+    onCartClick: () -> Unit = {}
 ) {
     var selected by remember { mutableIntStateOf(0) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -163,7 +164,7 @@ fun HomeScreen(
                     Tab.entries.forEachIndexed { index, tab ->
                         NavigationBarItem(
                             selected = selected == index,
-                            onClick = { selected = index },
+                            onClick = { if (tab == Tab.Cart) onCartClick() else selected = index },
                             icon = {
                                 if (tab == Tab.Cart && cartCount > 0) {
                                     BadgedBox(badge = { Badge { Text("$cartCount") } }) {
