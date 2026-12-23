@@ -1,4 +1,4 @@
-package cl.example.royalfishing.feature.cart
+package cl.royalfishing.feature.cart
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -59,9 +59,9 @@ import cl.royalfishing.core.designsystem.RfInk
 import cl.royalfishing.core.designsystem.RfWhite
 import cl.royalfishing.core.designsystem.components.RfPrimaryButton
 import cl.royalfishing.core.designsystem.components.formatClp
-import cl.example.royalfishing.data.CartLine
-import cl.example.royalfishing.data.CartState
-import cl.example.royalfishing.data.MAX_QTY
+import cl.royalfishing.data.CartLine
+import cl.royalfishing.data.CartState
+import cl.royalfishing.data.MAX_QTY
 import kotlinx.coroutines.launch
 
 @Composable

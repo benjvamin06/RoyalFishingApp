@@ -32,8 +32,6 @@ object FakeCatalog {
         Product("20", "Linterna Frontal Recargable", 19990, null, "🔦", brand = "Trek Pro", category = "Caza y outdoor"),
 
         // Equipamiento
-        Product("3", "Waders Respirables", 149990, 189990, "🥾", brand = "Simms", category = "Equipamiento"),
-        Product("6", "Chaqueta Impermeable", 99990, null, "🧥", lowStock = true, brand = "Simms", category = "Equipamiento"),
         Product("9", "Alicate Cortahilos", 9990, null, "✂️", brand = "Daiwa", category = "Equipamiento"),
         Product("10", "Mochila Impermeable 20L", 54990, 69990, "🎒", brand = "Orvis", category = "Equipamiento"),
     )

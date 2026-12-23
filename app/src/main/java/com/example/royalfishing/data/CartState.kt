@@ -1,4 +1,4 @@
-package cl.example.royalfishing.data
+package cl.royalfishing.data
 
 import androidx.compose.runtime.mutableStateListOf
 import cl.royalfishing.data.model.Product

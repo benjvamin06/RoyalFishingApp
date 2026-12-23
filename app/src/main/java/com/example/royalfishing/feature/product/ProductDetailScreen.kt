@@ -74,6 +74,7 @@ import cl.royalfishing.core.designsystem.components.formatClp
 import cl.royalfishing.data.FakeCatalog
 import cl.royalfishing.data.model.Product
 import kotlinx.coroutines.launch
+import cl.royalfishing.core.designsystem.components.RfFavoriteButton
 
 @Composable
 fun ProductDetailScreen(
@@ -82,12 +83,22 @@ fun ProductDetailScreen(
     onBack: () -> Unit,
     onCartClick: () -> Unit = {},
     onAddToCart: (productId: String, variant: String?) -> Unit = { _, _ -> },
+    isFavorite: Boolean = false,
+    onToggleFavorite: () -> Unit = {},
 ) {
     val product = remember(productId) { FakeCatalog.products.firstOrNull { it.id == productId } }
     if (product == null) {
         NotFound(onBack)
     } else {
-        ProductDetailContent(product, cartCount, onBack, onCartClick, onAddToCart)
+        ProductDetailContent(
+            product = product,
+            cartCount = cartCount,
+            onBack = onBack,
+            onCartClick = onCartClick,
+            onAddToCart = onAddToCart,
+            isFavorite = isFavorite,
+            onToggleFavorite = onToggleFavorite,
+        )
     }
 }
 
@@ -99,6 +110,8 @@ private fun ProductDetailContent(
     onBack: () -> Unit,
     onCartClick: () -> Unit,
     onAddToCart: (String, String?) -> Unit,
+    isFavorite: Boolean,
+    onToggleFavorite: () -> Unit
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -195,6 +208,11 @@ private fun ProductDetailContent(
                 }
 
                 AvailabilityRow(product)
+
+                RfFavoriteButton(
+                    isFavorite = isFavorite,
+                    onToggle = onToggleFavorite,
+                )
 
                 Text(
                     product.description.ifBlank { "${product.name}. Descripción completa próximamente." },

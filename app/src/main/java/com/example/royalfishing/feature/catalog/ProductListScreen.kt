@@ -72,6 +72,8 @@ import androidx.compose.material3.Slider
 import androidx.compose.ui.unit.DpSize
 import cl.royalfishing.core.designsystem.RfOutline
 import kotlin.math.roundToInt
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 
 private const val ALL = "all"
 private const val PRICE_STEP = 5000f
@@ -80,6 +82,25 @@ private data class ProductFilters(
     val brands: Set<String> = emptySet(),
     val priceRange: ClosedFloatingPointRange<Float>,
     val onlyInStock: Boolean = false,
+)
+
+private val ProductFiltersSaver = listSaver<ProductFilters, Any>(
+    save = {
+        listOf(
+            ArrayList(it.brands),
+            it.priceRange.start,
+            it.priceRange.endInclusive,
+            it.onlyInStock,
+        )
+    },
+    restore = {
+        @Suppress("UNCHECKED_CAST")
+        ProductFilters(
+            brands = (it[0] as List<String>).toSet(),
+            priceRange = (it[1] as Float)..(it[2] as Float),
+            onlyInStock = it[3] as Boolean,
+        )
+    },
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -99,7 +120,9 @@ fun ProductListScreen(
         0f..maxOf(ceil(max / PRICE_STEP) * PRICE_STEP, PRICE_STEP)
     }
 
-    var filters by remember(categoryName) { mutableStateOf(ProductFilters(priceRange = priceBounds)) }
+    var filters by rememberSaveable(categoryName, stateSaver = ProductFiltersSaver) {
+        mutableStateOf(ProductFilters(priceRange = priceBounds))
+    }
     var showSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()

@@ -71,6 +71,7 @@ import androidx.compose.material3.DrawerState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.graphicsLayer
 import kotlinx.coroutines.delay
+import androidx.compose.runtime.saveable.rememberSaveable
 
 // ---------- Datos falsos (se reemplazan por Shopify más adelante) ----------
 
@@ -118,9 +119,10 @@ fun HomeScreen(
     onSearchClick: () -> Unit = {},
     onCategoryClick: (String) -> Unit = {},
     onProductClick: (String) -> Unit = {},
-    onCartClick: () -> Unit = {}
+    onCartClick: () -> Unit = {},
+    onAccountClick: () -> Unit = {},
 ) {
-    var selected by remember { mutableIntStateOf(0) }
+    var selected by rememberSaveable { mutableIntStateOf(0) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
@@ -164,7 +166,13 @@ fun HomeScreen(
                     Tab.entries.forEachIndexed { index, tab ->
                         NavigationBarItem(
                             selected = selected == index,
-                            onClick = { if (tab == Tab.Cart) onCartClick() else selected = index },
+                            onClick = {
+                                when (tab) {
+                                    Tab.Cart -> onCartClick()
+                                    Tab.Account -> onAccountClick()
+                                    else -> selected = index
+                                }
+                            },
                             icon = {
                                 if (tab == Tab.Cart && cartCount > 0) {
                                     BadgedBox(badge = { Badge { Text("$cartCount") } }) {
